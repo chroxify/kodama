@@ -48,10 +48,13 @@ function normalizeFacesProps(props: Partial<FacesProps>, size: number): FacesNor
   const detailLevelValue = props.detailLevel ?? getAutoDetailLevel(size);
   assertValidEnum(detailLevelValue, DETAIL_LEVELS, 'detailLevel', 'faces');
 
-  let moodValue: FacesMood | undefined;
-  if (props.mood !== undefined) {
+  let moodValue: FacesMood | readonly FacesMood[] | undefined;
+  if (typeof props.mood === 'string') {
     assertValidEnum(props.mood, MOODS, 'mood', 'faces');
     moodValue = props.mood;
+  } else if (props.mood !== undefined) {
+    for (const mood of props.mood) assertValidEnum(mood, MOODS, 'mood', 'faces');
+    moodValue = props.mood.length > 0 ? props.mood : undefined;
   }
 
   const animationsValue: FacesAnimationConfig[] = (props.animations ?? []).map((a) => {

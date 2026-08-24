@@ -152,7 +152,8 @@ export function renderFacesSvg(input: {
   const colorsLength = gradients?.length ?? DEFAULT_GRADIENTS.length;
   const data = generateFacesData({ name, colorsLength, seed });
   const gradient = getGradient(gradients, data.colorIndex);
-  const slots = mood ? applyMood(data.slots, mood) : data.slots;
+  const chosenMood = typeof mood === 'string' ? mood : mood?.[seed % mood.length];
+  const slots = chosenMood ? applyMood(data.slots, chosenMood) : data.slots;
   const { rotation } = data;
 
   // ── Animations ──

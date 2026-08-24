@@ -40,7 +40,7 @@ export type FacesSlots = {
 
 export type FacesProps = {
   background?: FacesBackgroundStyle;
-  mood?: FacesMood;
+  mood?: FacesMood | readonly FacesMood[];
   detailLevel?: FacesDetailLevel;
   gradients?: readonly GradientPair[];
   animations?: readonly FacesAnimationInput[];
@@ -49,7 +49,7 @@ export type FacesProps = {
 
 export type FacesNormalizedProps = {
   background: FacesBackgroundStyle;
-  mood?: FacesMood;
+  mood?: FacesMood | readonly FacesMood[];
   detailLevel: FacesDetailLevel;
   gradients?: readonly GradientPair[];
   animations: readonly FacesAnimationConfig[];
