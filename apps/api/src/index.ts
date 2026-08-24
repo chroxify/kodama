@@ -79,7 +79,8 @@ export default {
     const background = VALID_BACKGROUNDS.has(p.get('background') ?? '')
       ? (p.get('background') as FacesBackgroundStyle)
       : undefined;
-    const mood = VALID_MOODS.has(p.get('mood') ?? '') ? (p.get('mood') as FacesMood) : undefined;
+    const moods = (p.get('mood') ?? '').split(',').filter((mood) => VALID_MOODS.has(mood)) as FacesMood[];
+    const mood = moods.length > 1 ? moods : moods[0];
     const detailLevel = VALID_DETAILS.has(p.get('detailLevel') ?? '')
       ? (p.get('detailLevel') as FacesDetailLevel)
       : undefined;
@@ -105,7 +106,7 @@ export default {
     }
 
     const etag = `"${fnv1a(
-      `${name}:${size}:${variantName}:${shape ?? ''}:${background ?? ''}:${mood ?? ''}:${detailLevel ?? ''}:${depth ?? ''}:${animations?.join(',') ?? ''}:${
+      `${name}:${size}:${variantName}:${shape ?? ''}:${background ?? ''}:${moods.join(',')}:${detailLevel ?? ''}:${depth ?? ''}:${animations?.join(',') ?? ''}:${
         gradientsParam ?? ''
       }`
     ).toString(36)}"`;

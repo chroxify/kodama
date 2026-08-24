@@ -45,6 +45,36 @@ describe('kodama API', () => {
     expect(plain).not.toBe(happy);
   });
 
+  it('picks one of several moods deterministically per name', async () => {
+    const url = (name: string, mood: string) => `http://localhost:8786/${name}?mood=${mood}`;
+    const first = await (await SELF.fetch(url('multi-mood-a', 'happy,cool'))).text();
+    const again = await (await SELF.fetch(url('multi-mood-a', 'happy,cool'))).text();
+    expect(again).toBe(first);
+
+    const happy = await (await SELF.fetch(url('multi-mood-a', 'happy'))).text();
+    const cool = await (await SELF.fetch(url('multi-mood-a', 'cool'))).text();
+    expect([happy, cool]).toContain(first);
+
+    const picks = new Set<string>();
+    for (const name of [
+      'multi-mood-1',
+      'multi-mood-2',
+      'multi-mood-3',
+      'multi-mood-4',
+      'multi-mood-5',
+      'multi-mood-6',
+    ]) {
+      const chosen = await (await SELF.fetch(url(name, 'happy,cool'))).text();
+      const asHappy = await (await SELF.fetch(url(name, 'happy'))).text();
+      picks.add(chosen === asHappy ? 'happy' : 'cool');
+    }
+    expect(picks.size).toBe(2);
+
+    const mixed = await (await SELF.fetch(url('multi-mood-b', 'happy,nope'))).text();
+    const onlyHappy = await (await SELF.fetch(url('multi-mood-b', 'happy'))).text();
+    expect(mixed).toBe(onlyHappy);
+  });
+
   it('applies background param for faces variant', async () => {
     const gradient = await (
       await SELF.fetch('http://localhost:8786/variant-test?variant=faces&background=gradient')

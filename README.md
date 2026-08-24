@@ -92,6 +92,8 @@ Set a mood to give the avatar a specific expression, regardless of the generated
 
 `happy` · `surprised` · `sleepy` · `cool` · `cheeky`
 
+Pass several to let each name pick one of them deterministically, so a crowd stays varied while every individual keeps the same face: `mood={["happy", "surprised", "cool"]}` in React, `?mood=happy,surprised,cool` in the API.
+
 ### Shapes & Depth
 
 Three clipping shapes — `circle`, `squircle`, `square` — and four 3D depth levels — `none`, `subtle`, `medium`, `dramatic`.
@@ -121,7 +123,7 @@ Props and API params share the same names. In the API, `name` is the URL path �
 | `shape` | `"circle" \| "squircle" \| "square"` | `"circle"` | Clipping shape |
 | `variant` | `"faces"` | `"faces"` | Variant plugin |
 | `background` | `"gradient" \| "solid"` | `"gradient"` | Background style |
-| `mood` | `"happy" \| "surprised" \| "sleepy" \| "cool" \| "cheeky"` | — | Override expression |
+| `mood` | `Mood \| Mood[]` where `Mood` is `"happy" \| "surprised" \| "sleepy" \| "cool" \| "cheeky"` | — | Override expression; a list picks one per name deterministically. API: comma-separated |
 | `detailLevel` | `"minimal" \| "basic" \| "standard" \| "full"` | auto | Feature visibility. Adapts to size by default |
 | `depth` | `"none" \| "subtle" \| "medium" \| "dramatic"` | `"dramatic"` | 3D perspective depth |
 | `animations` | `Animation[]` | `[]` | CSS animations. API: comma-separated |
