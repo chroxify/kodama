@@ -1,3 +1,5 @@
+
+
 <div align="center">
   <br />
   <a href="https://api.kodama.sh/Sakura?size=80&detailLevel=full&animations=float"><img src="https://api.kodama.sh/Sakura?size=80&detailLevel=full&animations=float" width="80" height="80" alt="Sakura" /></a>&nbsp;&nbsp;
@@ -127,7 +129,7 @@ Props and API params share the same names. In the API, `name` is the URL path �
 | `detailLevel` | `"minimal" \| "basic" \| "standard" \| "full"` | auto | Feature visibility. Adapts to size by default |
 | `depth` | `"none" \| "subtle" \| "medium" \| "dramatic"` | `"dramatic"` | 3D perspective depth |
 | `animations` | `Animation[]` | `[]` | CSS animations. API: comma-separated |
-| `gradients` | `{ from, to }[]` | — | Custom gradient palette |
+| `gradients` | ` | — | — |
 
 ## Documentation
 
@@ -135,4 +137,4 @@ For interactive examples, a live playground, and the full API reference, visit *
 
 ## License
 
-Kodama is licensed under the [MIT License](LICENSE).
+Kodama is licensed under the [AGPL-3.0 License](LICENSE).
